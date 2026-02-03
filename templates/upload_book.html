@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Book - VVision{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-box">
+        <h2>Upload New Book</h2>
+        <p class="form-subtitle">Share educational resources with students</p>
+        
+        <form method="POST" action="{{ url_for('upload_book') }}" enctype="multipart/form-data" class="standard-form">
+            <div class="form-group">
+                <label for="title">Book Title *</label>
+                <input type="text" id="title" name="title" required maxlength="200">
+            </div>
+            
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" id="author" name="author" maxlength="100">
+                <small>Optional</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="genre">Genre *</label>
+                <select id="genre" name="genre" required>
+                    <option value="">Select a genre</option>
+                    <option value="Science">Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="History">History</option>
+                    <option value="Literature">Literature</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Art">Art</option>
+                    <option value="Philosophy">Philosophy</option>
+                    <option value="Business">Business</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="file">PDF File *</label>
+                <input type="file" id="file" name="file" accept=".pdf" required>
+                <small>Maximum file size: 16 MB</small>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Upload Book</button>
+                <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

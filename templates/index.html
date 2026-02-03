@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to VVision</h1>
+    <p class="hero-subtitle">Your Digital Library Platform</p>
+    <p class="hero-description">
+        A comprehensive platform where teachers can share educational resources and students can explore, learn, and engage with digital books.
+    </p>
+    
+    <div class="hero-buttons">
+        <a href="{{ url_for('signup') }}" class="btn btn-primary btn-large">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary btn-large">Login</a>
+    </div>
+</div>
+
+<div class="features">
+    <h2>Features</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">👨‍🏫</div>
+            <h3>For Teachers</h3>
+            <ul>
+                <li>Upload and manage PDF books</li>
+                <li>Categorize by genre</li>
+                <li>View student feedback</li>
+                <li>Edit and delete resources</li>
+            </ul>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">👨‍🎓</div>
+            <h3>For Students</h3>
+            <ul>
+                <li>Access digital library</li>
+                <li>Read books online</li>
+                <li>Submit reviews and ratings</li>
+                <li>Engage with content</li>
+            </ul>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure & Reliable</h3>
+            <ul>
+                <li>Role-based access control</li>
+                <li>Encrypted passwords</li>
+                <li>Session management</li>
+                <li>Data protection</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

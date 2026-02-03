@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} - VVision{% endblock %}
+
+{% block content %}
+<div class="book-view-container">
+    <div class="book-view-header">
+        <a href="{{ url_for('student_dashboard') }}" class="back-link">← Back to Dashboard</a>
+        <h1>{{ book.title }}</h1>
+        {% if book.author %}
+            <p class="book-author">by {{ book.author }}</p>
+        {% endif %}
+        <div class="book-info">
+            <span class="badge badge-primary">{{ book.genre }}</span>
+            <span class="book-meta">Uploaded by: {{ book.teacher_name }}</span>
+        </div>
+    </div>
+    
+    <div class="book-content">
+        <div class="pdf-viewer">
+            <h3>📖 Read Book</h3>
+            <div class="pdf-container">
+                <embed src="{{ url_for('uploaded_file', filename=book.filename) }}" 
+                       type="application/pdf" 
+                       width="100%" 
+                       height="600px">
+            </div>
+            <p class="pdf-note">
+                <small>If the PDF doesn't display, <a href="{{ url_for('uploaded_file', filename=book.filename) }}" target="_blank">click here to open in a new tab</a>.</small>
+            </p>
+        </div>
+        
+        <div class="review-section">
+            <h3>💬 Your Review</h3>
+            
+            {% if user_review %}
+                <div class="alert alert-info">
+                    You've already reviewed this book. Submit a new review to update it.
+                </div>
+            {% endif %}
+            
+            <form method="POST" action="{{ url_for('add_review', book_id=book.id) }}" class="review-form">
+                <div class="form-group">
+                    <label for="rating">Rating *</label>
+                    <div class="rating-input">
+                        <select id="rating" name="rating" required>
+                            <option value="">Select rating</option>
+                            <option value="5" {% if user_review and user_review.rating == 5 %}selected{% endif %}>⭐⭐⭐⭐⭐ Excellent</option>
+                            <option value="4" {% if user_review and user_review.rating == 4 %}selected{% endif %}>⭐⭐⭐⭐ Very Good</option>
+                            <option value="3" {% if user_review and user_review.rating == 3 %}selected{% endif %}>⭐⭐⭐ Good</option>
+                            <option value="2" {% if user_review and user_review.rating == 2 %}selected{% endif %}>⭐⭐ Fair</option>
+                            <option value="1" {% if user_review and user_review.rating == 1 %}selected{% endif %}>⭐ Poor</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="comment">Your Comments *</label>
+                    <textarea id="comment" name="comment" rows="4" required placeholder="Share your thoughts about this book...">{% if user_review %}{{ user_review.comment }}{% endif %}</textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    {% if user_review %}Update Review{% else %}Submit Review{% endif %}
+                </button>
+            </form>
+        </div>
+        
+        <div class="all-reviews">
+            <h3>📝 All Reviews ({{ reviews|length }})</h3>
+            
+            {% if reviews %}
+                {% for review in reviews %}
+                <div class="review-card {% if review.student_id == session.user_id %}own-review{% endif %}">
+                    <div class="review-header">
+                        <div class="review-user">
+                            <span class="user-icon">👤</span>
+                            <strong>{{ review.username }}</strong>
+                            {% if review.student_id == session.user_id %}
+                                <span class="badge badge-info">You</span>
+                            {% endif %}
+                        </div>
+                        <div class="review-rating">
+                            {% for i in range(review.rating) %}⭐{% endfor %}
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        {{ review.comment }}
+                    </div>
+                    <div class="review-date">
+                        {{ review.created_at[:16] }}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="no-reviews">No reviews yet. Be the first to review this book!</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

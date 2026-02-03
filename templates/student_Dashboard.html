@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - VVision{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>Student Dashboard</h1>
+        <p>Explore our digital library</p>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ books|length }}</div>
+            <div class="stat-label">Books Available</div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>Available Books</h2>
+        
+        {% if books %}
+            <div class="books-grid">
+                {% for book in books %}
+                <div class="book-card">
+                    <div class="book-icon">📖</div>
+                    <h3>{{ book.title }}</h3>
+                    {% if book.author %}
+                        <p class="book-author">by {{ book.author }}</p>
+                    {% endif %}
+                    <div class="book-meta">
+                        <span class="badge badge-primary">{{ book.genre }}</span>
+                        {% if book.avg_rating %}
+                            <span class="book-rating">⭐ {{ "%.1f"|format(book.avg_rating) }}</span>
+                        {% endif %}
+                    </div>
+                    <p class="book-teacher">Uploaded by: {{ book.teacher_name }}</p>
+                    <div class="book-actions">
+                        <a href="{{ url_for('view_book', book_id=book.id) }}" class="btn btn-primary btn-block">
+                            📚 View Book
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📚</div>
+                <h3>No books available</h3>
+                <p>Check back later for new educational resources!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

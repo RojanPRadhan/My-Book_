@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Book - VVision{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-box">
+        <h2>Edit Book</h2>
+        <p class="form-subtitle">Update book information</p>
+        
+        <form method="POST" action="{{ url_for('edit_book', book_id=book.id) }}" class="standard-form">
+            <div class="form-group">
+                <label for="title">Book Title *</label>
+                <input type="text" id="title" name="title" value="{{ book.title }}" required maxlength="200">
+            </div>
+            
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" id="author" name="author" value="{{ book.author or '' }}" maxlength="100">
+            </div>
+            
+            <div class="form-group">
+                <label for="genre">Genre *</label>
+                <select id="genre" name="genre" required>
+                    <option value="">Select a genre</option>
+                    <option value="Science" {% if book.genre == 'Science' %}selected{% endif %}>Science</option>
+                    <option value="Mathematics" {% if book.genre == 'Mathematics' %}selected{% endif %}>Mathematics</option>
+                    <option value="History" {% if book.genre == 'History' %}selected{% endif %}>History</option>
+                    <option value="Literature" {% if book.genre == 'Literature' %}selected{% endif %}>Literature</option>
+                    <option value="Technology" {% if book.genre == 'Technology' %}selected{% endif %}>Technology</option>
+                    <option value="Art" {% if book.genre == 'Art' %}selected{% endif %}>Art</option>
+                    <option value="Philosophy" {% if book.genre == 'Philosophy' %}selected{% endif %}>Philosophy</option>
+                    <option value="Business" {% if book.genre == 'Business' %}selected{% endif %}>Business</option>
+                    <option value="Health" {% if book.genre == 'Health' %}selected{% endif %}>Health</option>
+                    <option value="Other" {% if book.genre == 'Other' %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+            
+            <div class="info-box">
+                <strong>Current File:</strong> {{ book.filename }}
+                <br>
+                <small>Note: You cannot change the file. To use a different file, delete this book and upload a new one.</small>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
